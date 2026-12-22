@@ -1,80 +1,42 @@
+import Image from "next/image";
+import Reveal from "@/components/Reveal";
+
 const SERVICES = [
   {
     title: "Teeth Cleaning",
     description:
       "Gentle preventive cleanings that protect enamel, freshen breath, and keep gums healthy.",
-    icon: (
-      <path
-        d="M12 3c2.5 0 4.5 1.6 4.5 4.2 0 1.6-.6 2.7-1.2 4.1-.7 1.6-1 3.3-1 5.2 0 2.2-.8 4.5-2.3 4.5s-2.3-2.3-2.3-4.5c0-1.9-.3-3.6-1-5.2C8.1 9.9 7.5 8.8 7.5 7.2 7.5 4.6 9.5 3 12 3Z"
-        fill="currentColor"
-      />
-    ),
+    image: "/images/clinic-lounge.webp",
   },
   {
     title: "Smile Whitening",
     description:
       "Professional whitening plans designed for brighter, natural-looking results with comfort first.",
-    icon: (
-      <path
-        d="M12 2.5 13.8 8l5.7.2-4.5 3.6 1.6 5.5L12 14.6 7.4 17.3 9 11.8 4.5 8.2 10.2 8 12 2.5Z"
-        fill="currentColor"
-      />
-    ),
+    image: "/images/smile-after-1.webp",
   },
   {
     title: "Dental Restoration",
     description:
       "Fillings, crowns, and repairs that restore strength, function, and a seamless smile.",
-    icon: (
-      <path
-        d="M4 12.5 9.5 18 20 6.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    ),
+    image: "/images/clinic-chairside.webp",
   },
   {
     title: "Root Canal Care",
     description:
       "Precise endodontic treatment focused on relieving pain and saving natural teeth.",
-    icon: (
-      <path
-        d="M12 4v16M8 8h8M7 16h10"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-    ),
+    image: "/images/clinic-dentist.webp",
   },
   {
-    title: "Orthodontics",
+    title: "Digital Imaging",
     description:
-      "Alignment solutions that improve bite, comfort, and long-term oral health.",
-    icon: (
-      <path
-        d="M5 12h14M8 8l-3 4 3 4M16 8l3 4-3 4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    ),
+      "Clear scans and diagnosis so every treatment plan starts with certainty.",
+    image: "/images/clinic-imaging.webp",
   },
   {
     title: "Consultation",
     description:
       "Personal exams and treatment planning so every visit starts with clarity and calm.",
-    icon: (
-      <path
-        d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6A2.5 2.5 0 0 1 16.5 15H11l-4 4v-4H7.5A2.5 2.5 0 0 1 5 12.5v-6Z"
-        fill="currentColor"
-      />
-    ),
+    image: "/images/clinic-reception.webp",
   },
 ] as const;
 
@@ -82,23 +44,23 @@ export default function ServicesSection() {
   return (
     <section
       id="services"
-      className="scroll-mt-20 bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+      className="bg-white px-4 py-20 sm:px-6 lg:px-8"
       aria-labelledby="services-heading"
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#06b6d4]">
+      <Reveal className="mx-auto max-w-6xl">
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#0f9bb0]">
             Treatments
           </p>
           <h2
             id="services-heading"
-            className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
+            className="font-serif mt-3 text-4xl text-[#0b1c2c] sm:text-5xl"
           >
             Complete care for every smile
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-            From routine cleanings to restorative work, our clinic offers
-            thoughtful treatments in a calm, modern setting.
+            From routine cleanings to restorative work, each treatment is planned
+            in a calm, modern setting.
           </p>
         </div>
 
@@ -106,27 +68,35 @@ export default function ServicesSection() {
           {SERVICES.map((service) => (
             <article
               key={service.title}
-              className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-200 hover:shadow-md"
+              className="group overflow-hidden rounded-[1.5rem] border border-[#ece6dc] bg-[#f6f3ee] shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-[#0284c7]">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-6 w-6"
-                  aria-hidden="true"
-                >
-                  {service.icon}
-                </svg>
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <Image
+                  src={service.image}
+                  alt={service.title}
+                  fill
+                  className="object-cover transition duration-500 group-hover:scale-105"
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                />
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-slate-900">
-                {service.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                {service.description}
-              </p>
+              <div className="p-6">
+                <h3 className="font-serif text-2xl text-[#0b1c2c]">
+                  {service.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {service.description}
+                </p>
+                <a
+                  href="/#book"
+                  className="mt-4 inline-flex text-sm font-semibold text-[#0b7c8d] hover:underline"
+                >
+                  Book this visit
+                </a>
+              </div>
             </article>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

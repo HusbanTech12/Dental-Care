@@ -1,104 +1,93 @@
-export type LocationSectionProps = {
-  address?: string;
-  phone?: string;
-  email?: string;
-  hours?: string[];
-  mapEmbedUrl?: string;
-};
+import { CLINIC, DEFAULT_WHATSAPP_MESSAGE, whatsappUrl } from "@/lib/clinic";
+import Reveal from "@/components/Reveal";
 
-const DEFAULT_MAP_EMBED_URL =
-  "https://maps.google.com/maps?q=Alkapuri%20Vadodara%20Gujarat&t=&z=14&ie=UTF8&iwloc=&output=embed";
-
-const DEFAULT_HOURS = [
-  "Mon-Fri 9AM-6PM",
-  "Sat 10AM-4PM",
-  "Sun Closed",
-];
-
-export default function LocationSection({
-  address = "12, Clinic Avenue, Alkapuri, Vadodara, Gujarat 390007",
-  phone = "+91 265 123 4567",
-  email = "hello@dentalcare.clinic",
-  hours = DEFAULT_HOURS,
-  mapEmbedUrl = DEFAULT_MAP_EMBED_URL,
-}: LocationSectionProps) {
-  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
-  const phoneHref = `tel:${phone.replace(/[^\d+]/g, "")}`;
+export default function LocationSection() {
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(CLINIC.address)}`;
 
   return (
     <section
       id="location"
-      className="scroll-mt-20 bg-slate-50 px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+      className="bg-[#f6f3ee] px-4 py-20 sm:px-6 lg:px-8"
       aria-labelledby="location-heading"
     >
-      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#06b6d4]">
-            Visit Us
+      <Reveal className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
+        <div className="rounded-[1.6rem] border border-[#e6dfd4] bg-white p-7 shadow-sm sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#0f9bb0]">
+            Visit us
           </p>
           <h2
             id="location-heading"
-            className="mt-3 text-3xl font-semibold tracking-tight text-slate-900"
+            className="font-serif mt-3 text-4xl text-[#0b1c2c]"
           >
-            Dental Care
+            {CLINIC.name}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Find us in Alkapuri, Vadodara. Parking is available nearby, and our
+            Find us in Alkapuri, Vadodara. Parking is available nearby, and the
             front desk will help you settle in as soon as you arrive.
           </p>
 
           <dl className="mt-6 space-y-4 text-sm text-slate-700">
             <div>
-              <dt className="font-semibold text-slate-900">Address</dt>
-              <dd className="mt-1">{address}</dd>
+              <dt className="font-semibold text-[#0b1c2c]">Address</dt>
+              <dd className="mt-1">{CLINIC.address}</dd>
             </div>
             <div>
-              <dt className="font-semibold text-slate-900">Phone</dt>
+              <dt className="font-semibold text-[#0b1c2c]">Phone</dt>
               <dd className="mt-1">
                 <a
-                  href={phoneHref}
-                  className="text-[#0284c7] underline-offset-2 hover:underline"
+                  href={CLINIC.phoneHref}
+                  className="text-[#0b7c8d] underline-offset-2 hover:underline"
                 >
-                  {phone}
+                  {CLINIC.phoneDisplay}
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="font-semibold text-slate-900">Email</dt>
+              <dt className="font-semibold text-[#0b1c2c]">Email</dt>
               <dd className="mt-1">
                 <a
-                  href={`mailto:${email}`}
-                  className="text-[#0284c7] underline-offset-2 hover:underline"
+                  href={`mailto:${CLINIC.email}`}
+                  className="text-[#0b7c8d] underline-offset-2 hover:underline"
                 >
-                  {email}
+                  {CLINIC.email}
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="font-semibold text-slate-900">Hours</dt>
+              <dt className="font-semibold text-[#0b1c2c]">Hours</dt>
               <dd className="mt-1 space-y-1">
-                {hours.map((entry) => (
+                {CLINIC.hours.map((entry) => (
                   <p key={entry}>{entry}</p>
                 ))}
               </dd>
             </div>
           </dl>
 
-          <a
-            href={directionsUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-6 inline-flex rounded-full bg-[#06b6d4] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-600"
-          >
-            Get Directions
-          </a>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex rounded-full bg-[#0f9bb0] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0d8799]"
+            >
+              Get Directions
+            </a>
+            <a
+              href={whatsappUrl(DEFAULT_WHATSAPP_MESSAGE)}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex rounded-full border border-[#0f9bb0]/30 px-5 py-2.5 text-sm font-semibold text-[#0b7c8d] transition hover:bg-[#0f9bb0]/10"
+            >
+              WhatsApp
+            </a>
+          </div>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+        <div className="overflow-hidden rounded-[1.6rem] border border-[#e6dfd4] shadow-sm">
           <div className="relative aspect-video max-h-[500px] w-full bg-slate-100">
             <iframe
               title="Dental Care clinic location in Vadodara, Gujarat"
-              src={mapEmbedUrl}
+              src={CLINIC.mapEmbedUrl}
               className="absolute inset-0 h-full w-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -106,7 +95,7 @@ export default function LocationSection({
             />
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

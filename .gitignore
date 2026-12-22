@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local agent guidance
 AGENTS.md
+
+# local appointment submissions
+/data/*.json
